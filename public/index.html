@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Dummy App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="warning-bar">
+    ⚠️ Aplikasi ini SENGAJA tidak aman — hanya untuk analisis keamanan (tugas kelompok).
+  </div>
+
+  <div class="container">
+
+    <!-- LOGIN FORM -->
+    <div class="card" id="loginCard">
+      <h2>🔐 Login</h2>
+      <p class="subtitle">Masuk ke akun Anda</p>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" name="username" placeholder="Masukkan username" required>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" placeholder="Masukkan password" required>
+        </div>
+
+        <button type="submit" class="btn-login" id="loginBtn">Masuk</button>
+      </form>
+
+      <div class="message hidden" id="message"></div>
+
+      <div class="demo-box">
+        <p><strong>Akun Demo:</strong></p>
+        <table class="demo-table">
+          <tr><th>Username</th><th>Password</th><th>Role</th></tr>
+          <tr class="clickable" onclick="isi('admin','admin123')"><td>admin</td><td>admin123</td><td>Administrator</td></tr>
+          <tr class="clickable" onclick="isi('user','password')"><td>user</td><td>password</td><td>User</td></tr>
+          <tr class="clickable" onclick="isi('demo','demo456')"><td>demo</td><td>demo456</td><td>User</td></tr>
+        </table>
+        <p class="hint">* Klik baris untuk auto-fill</p>
+      </div>
+    </div>
+
+    <!-- DASHBOARD (setelah login) -->
+    <div class="card hidden" id="dashboardCard">
+      <h2>✅ Login Berhasil!</h2>
+      <p class="subtitle">Selamat datang, <strong id="namaUser">-</strong> (<span id="roleUser">-</span>)</p>
+
+      <div class="info-box">
+        <h3>📋 Informasi Session</h3>
+        <table class="info-table">
+          <tr><td>User ID</td><td id="infoId">-</td></tr>
+          <tr><td>Username</td><td id="infoUsername">-</td></tr>
+          <tr><td>Role</td><td id="infoRole">-</td></tr>
+          <tr><td>Session Token</td><td><code id="infoToken">-</code></td></tr>
+          <tr><td>Waktu Login</td><td id="infoTime">-</td></tr>
+        </table>
+      </div>
+
+      <div class="info-box warning-box">
+        <h3>🔍 Kelemahan Keamanan yang Ditemukan</h3>
+        <ul>
+          <li>❌ Password dikirim dalam <strong>plain text</strong> via HTTP</li>
+          <li>❌ Tidak menggunakan <strong>HTTPS/TLS</strong></li>
+          <li>❌ Cookie tanpa flag <strong>Secure</strong> dan <strong>HttpOnly</strong></li>
+          <li>❌ Tidak ada <strong>rate limiting</strong> (rentan brute force)</li>
+          <li>❌ Session token mudah diprediksi (Base64)</li>
+          <li>❌ Tidak ada proteksi <strong>CSRF</strong></li>
+        </ul>
+      </div>
+
+      <button class="btn-logout" onclick="logout()">🚪 Logout</button>
+    </div>
+
+  </div>
+
+  <footer>
+    <p>Tugas Kelompok — Keamanan Aplikasi Web | Tool: Charles Proxy | Kasus 1: Analisis Form Login Dummy</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

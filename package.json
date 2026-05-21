@@ -1,0 +1,15 @@
+{
+  "name": "dummy-login-app",
+  "version": "1.0.0",
+  "description": "Aplikasi dummy login untuk analisis keamanan menggunakan Charles Proxy - Tugas Kelompok Keamanan Aplikasi Web",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0",
+    "cors": "^2.8.5",
+    "cookie-parser": "^1.4.7"
+  }
+}
